@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz,longtable,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How many thermal amplitudes can be moved at once?},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\renewcommand{\Re}{\operatorname{Re}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{How many thermal amplitudes can be moved at once?}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026\\ \small MSC 2020: 60G55, 15B52, 42A05, 81Q50. Keywords: spectral form factor, determinantal point process, random sampling, discrepancy.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let the points of a determinantal process on $[0,1]$ have intensity of order $N$. We determine the smallest largest displacement of the points that changes the normalized traces $N^{-1/2}\sum_i e^{(-\beta+i(\Omega+2\pi j))x_i}$, $0\le j<M$, with $\Omega$ of order $N$, by prescribed amounts and keeps the first $K$ power sums, when $K^2+M$ is at most a small multiple of $N/\log N$. It is $N^{-3/2}$ times a dual norm of the target relative to the sample, up to a factor tending to one, uniformly over targets whose norm is $o(\sqrt N)$. Every target in the unit polydisc is attained with displacements $o(1/N)$ exactly when $M=o(\sqrt N)$. Targets with suitable signs and random phases, of any variances at most one, are attained for all $M$ up to order $N/\log N$ with displacements of order $\sqrt M\,N^{-3/2}$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $x=(x_1,\ldots,x_n)$ be the points of a random spectrum in $[0,1]$ with about $N$ levels, fix an inverse temperature $\beta\ge0$ and a height $\Omega$ of order $N$, the scale of the Heisenberg time, and put
+\begin{equation}\label{eq:traces}
+ \lambda_j=-\beta+i(\Omega+2\pi j),\qquad S_j(x)=N^{-1/2}\sum_{i=1}^n e^{\lambda_j x_i},\qquad 0\le j<M.
+\end{equation}
+The author showed in \cite{Sh} that the levels can be moved by a small fraction of one spacing so that the first $K$ power sums $\sum_ix_i^k$ stay exactly the same and every $S_j$ changes by a prescribed amount $z_j$. The motion is the horizontal lift of a straight line in the space of observables. It inverts the Gram matrix of the observables, and the Hilbert--Schmidt estimate which controls that matrix forces $M=o(\sqrt N)$. Problem~2 of \cite[Section~``Open problems'']{Sh} asks how many frequencies can be prescribed at once, and whether an operator norm bound allows $M$ of order $N$ divided by a logarithm or the restriction is real.
+
+We prove that the answer depends on the target. The restriction is real for targets that are all equal: with $z_j=1$ no displacement of size $o(1/N)$ works once $M$ is of order $\sqrt N$ or larger (Corollary~\ref{c:all}). The reason is not concentration but the size of the target. The right measure of a target is the norm that the sample induces on it by duality. Let $p$ be a real polynomial of degree less than $K$, let $q(t)=\sum_{j<M}q_je^{2\pi ijt}$ be a complex trigonometric polynomial, and set
+\begin{equation}\label{eq:g}
+ g_{p,q}(t)=p(t)+\sum_{j<M}\Re\bigl(q_je^{\lambda_jt}\bigr)=p(t)+e^{-\beta t}\Re\bigl(e^{i\Omega t}q(t)\bigr).
+\end{equation}
+With $b_j=Nz_j/\lambda_j$, $\ell_z(p,q)=\Re\sum_jb_jq_j$ and $h_x(p,q)=N^{-1}\sum_i\abs{g_{p,q}(x_i)}$, define
+\begin{equation}\label{eq:d}
+ d_x(z)=\sup_{(p,q)\ne0}\frac{\abs{\ell_z(p,q)}}{h_x(p,q)},\qquad
+ B(z)=\sup_{q\ne0}\frac{\abs{\sum_jb_jq_j}}{\norm q_{L^1(0,1)}}.
+\end{equation}
+The first quantity depends on the sample, the second does not. Theorem~\ref{t:main} says that with high probability the smallest largest displacement is $N^{-3/2}d_x(z)$ up to a factor tending to one, simultaneously for all targets with $B(z)=o(\sqrt N)$, and that $d_x$ and $B$ are comparable. The upper bound comes from a different motion: at each instant the velocities are $\tanh$ of the function $g_{p,q}$ that minimises the convex functional $(p,q)\mapsto TN^{-1}\sum_i\log\cosh g_{p,q}(x_i)-\ell_z(p,q)$, a smooth form of the duality between the largest velocity and the $\ell^1$ norm of the samples. It needs two-sided sampling inequalities in $L^1$ for the functions \eqref{eq:g}. Random points satisfy such inequalities once their number exceeds the dimension by a logarithm; for trigonometric polynomials, independent uniform points and the $L^2$ norm this was proved by Bass and Gr\"ochenig \cite{BG}, and the discretization of integral norms is surveyed in \cite{KKLT}. Here the points are determinantal and the oscillatory factor $e^{i\Omega t}$ is frozen out by three arcs of its phase.
+
+Since $B(z)$ is the only thing that matters, targets with cancellation go much further. For every choice of variances $v_j\in[0,1]$ Spencer's theorem \cite{Sp} gives signs for which $B$ is of order at most $\sqrt M$ uniformly in two random phases, so the covariance of the traces can be increased by $\operatorname{diag}(v_j)$, up to the probability of one event, for all $M$ up to a small multiple of $N/\log N$ (Proposition~\ref{p:cov}). In \cite{Sh} this was available for $M=o(\sqrt N)$. Finally, the sampling inequalities fail in general once $M$ is much larger than $N/\log N$, because a random spectrum can have a hole of $\log N$ spacings in which a trigonometric polynomial of that degree hides (Proposition~\ref{p:sharp}). Figure~\ref{f:regimes} shows the three ranges of $M$.
+
+Section~2 states the results. Section~3 proves the sampling inequalities and the stability of $h_x$ under small motions. Section~4 proves the formula for the smallest displacement, Section~5 treats the two kinds of target, Section~6 gives the example with a hole, and Section~7 lists open problems. Appendix~\ref{a:not} collects the notation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (0,0) -- (12.4,0) node[right]{$M$};
+\foreach \x/\lab in {4/{$\sqrt N$}, 8.6/{$N/\log N$}} {\draw (\x,-0.12) -- (\x,0.12); \node[below] at (\x,-0.12) {\lab};}
+\draw[line width=2pt] (0,0.45) -- (4,0.45) node[midway,above]{every target};
+\draw[line width=2pt,dashed] (0,1.25) -- (8.6,1.25) node[midway,above]{signed targets with random phases};
+\draw[line width=2pt,dotted] (8.6,0.45) -- (12,0.45) node[midway,above]{sampling can fail};
+\end{tikzpicture}
+\caption{The number of frequencies against $N$, on no particular scale. Below $\sqrt N$ every target in the unit polydisc costs $o(1/N)$ (Corollary~\ref{c:all}). Below a small multiple of $N/\log N$ the targets of Proposition~\ref{p:cov} cost $\sqrt M\,N^{-3/2}$. Far above $N/\log N$ the sampling inequalities fail for some inputs (Proposition~\ref{p:sharp}).}
+\label{f:regimes}
+\end{figure}
+
+\section{Statements}
+
+Throughout, $x$ is a simple determinantal point process on $[0,1]$ with a locally trace class Hermitian kernel $\mathsf K$, $0\le\mathsf K\le1$, whose diagonal satisfies $c_0N\le\mathsf K(t,t)\le C_0N$. The circular unitary ensemble, with eigenangles divided by $2\pi$, is an example. We fix $\beta\ge0$, $c_0$, $C_0$, and take $\Omega\in[c_0N,C_0N]$, $K\ge1$, $M\ge1$. Constants depend only on $\beta,c_0,C_0$. Let $\mathcal C(x,z)$ be the set of $y\in[0,1]^n$ with $\sum_iy_i^k=\sum_ix_i^k$ for $1\le k\le K$ and $S_j(y)-S_j(x)=z_j$ for $0\le j<M$.
+
+\begin{theorem}\label{t:main}
+There are constants $a>0$ and $C$ such that the following holds when $K^2+M\le aN/\log N$ and $R_N=o(\sqrt N)$. With probability tending to one, for every $z\in\C^M$ with $B(z)\le R_N$ the set $\mathcal C(x,z)$ is not empty,
+\begin{equation}\label{eq:cost}
+ \min_{y\in\mathcal C(x,z)}\norm{y-x}_\infty=N^{-3/2}d_x(z)\Bigl(1+O\bigl(d_x(z)/\sqrt N\bigr)\Bigr),
+\end{equation}
+and $C^{-1}B(z)\le d_x(z)\le CB(z)$. A point $y$ which attains the bound up to the error term can be chosen measurably in $(x,z)$.
+\end{theorem}
+
+\begin{corollary}\label{c:all}
+Let $K^2\le aN/(2\log N)$. If $M=o(\sqrt N)$ then with probability tending to one every $z$ with $\max_j\abs{z_j}\le1$ is attained by some $y\in\mathcal C(x,z)$ with $\norm{y-x}_\infty\le CMN^{-3/2}=o(1/N)$. If $M\ge\delta\sqrt N$ for a fixed $\delta>0$, then with probability tending to one every $y\in[0,1]^n$ with $S_j(y)-S_j(x)=1$ for all $j<M$ has $\norm{y-x}_\infty\ge c(\delta)/N$, whether or not the power sums are kept.
+\end{corollary}
+
+\begin{proposition}\label{p:cov}
+For every $v\in[0,1]^M$ with $M\le N$ there are signs $\varepsilon_j\in\{\pm1\}$ such that all targets $z_j=\varepsilon_j\sqrt{v_j}\,e^{i(\theta+j\varphi)}$, $\theta,\varphi\in\R$, satisfy
+\[
+ c\Bigl(\sum_jv_j\Bigr)^{1/2}\le B(z)\le C\sqrt M .
+\]
+Consequently, let $K^2+M\le aN/\log N$, let $\theta,\varphi$ be uniform on the circle, independent of each other and of $x$, and let $y$ be given by Theorem~\ref{t:main} on its event $\mathcal E$ and $y=x$ off it. Then $\mathcal E$ does not depend on $(\theta,\varphi)$, $\Prob(\mathcal E)\to1$, $\norm{y-x}_\infty\le C\sqrt M\,N^{-3/2}$, every draw keeps the power sums, and with $S=(S_j)_{j<M}$
+\begin{equation}\label{eq:cov}
+ \E S(y)=\E S(x),\qquad \operatorname{Cov}S(y)=\operatorname{Cov}S(x)+\Prob(\mathcal E)\operatorname{diag}(v_0,\ldots,v_{M-1}).
+\end{equation}
+\end{proposition}
+
+\begin{proposition}\label{p:sharp}
+There are determinantal processes of the above type with $\mathsf K(t,t)=N$ such that, if $M\log N/N\to\infty$, then with probability tending to one there is $q$ of degree less than $M$ with $\norm q_{L^2}=1$ and $N^{-1}\sum_i\abs{g_{0,q}(x_i)}^2\to0$ while $\norm{g_{0,q}}_{L^2}^2\ge e^{-2\beta}/2$. There is also $Q$ of degree less than $2M-1$ with $\norm Q_{L^1}=1$ and $N^{-1}\sum_i\abs{g_{0,Q}(x_i)}\to0$ while $\norm{g_{0,Q}}_{L^1}\ge 2e^{-\beta}/\pi$. So the lower inequality of Lemma~\ref{l:sample} fails both for $r=1$ and for $r=2$.
+\end{proposition}
+
+\section{Sampling}
+
+For a trigonometric polynomial $q$ with frequencies $0,\ldots,M-1$ and a real polynomial $p$ of degree less than $K$, and for $1\le r\le\infty$,
+\begin{equation}\label{eq:bm}
+ \norm{q'}_r\le2\pi M\norm q_r,\qquad \norm{p'}_r\le C K^2\norm p_r .
+\end{equation}
+The first is the Bernstein--Zygmund inequality \cite[Chapter~X, Theorem~3.16]{Zy}, the second is the Markov inequality in $L^r$ of Hille, Szeg\H o and Tamarkin \cite{HST}.
+
+\begin{lemma}\label{l:sample}
+There are $a,\eta>0$ and $C_1$ such that if $K^2+M\le aN/\log N$ then with probability tending to one the inequalities
+\begin{equation}\label{eq:mz}
+ C_1^{-1}\bigl(\norm p_r+\norm q_r\bigr)\le\Bigl(N^{-1}\sum_{i\le n}\abs{g_{p,q}(u_i)}^r\Bigr)^{1/r}\le C_1\bigl(\norm p_r+\norm q_r\bigr)
+\end{equation}
+hold for $r=1,2$, all $(p,q)$ and all $u\in[0,1]^n$ with $\norm{u-x}_\infty\le\eta/N$.
+\end{lemma}
+
+The idea is that on a short interval $p$ and the envelope of the oscillation hardly change, while $e^{i\Omega t}$ runs through many periods. A point of the sample then reads the pair $(p,\text{envelope})$ at a phase which can be chosen from three well separated arcs, and three readings at such phases determine the pair (Figure~\ref{f:arcs}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.35]
+\draw (0,0) circle (1);
+\foreach \a in {0,120,240} {\draw[line width=2.4pt] (\a-30:1) arc (\a-30:\a+30:1);}
+\node[right] at (0:1.08) {$\Theta_0$};
+\node[above left] at (120:1.05) {$\Theta_1$};
+\node[below left] at (240:1.05) {$\Theta_2$};
+\draw[dashed] (0:1) -- (120:1) -- (240:1) -- cycle;
+\end{tikzpicture}
+\caption{The three arcs for the phase $\Omega x_i$. One point from each arc gives three linear readings of $(p,\operatorname{Re}e,\operatorname{Im}e)$ whose matrix stays uniformly invertible.}
+\label{f:arcs}
+\end{figure}
+
+\begin{proof}
+Divide $[0,1]$ into $L=\lceil A(K^2+M)\rceil$ equal intervals $J$, with $A$ to be chosen large. For $k=0,1,2$ let $\Theta_k$ be the arc of length $\pi/3$ centred at $2\pi k/3$. We ask that each $J$ contain at most $C_2N/L$ points of $x$, and at least $c_2N/L$ points $x_i$ with $\Omega x_i\in\Theta_k$ modulo $2\pi$, for each $k$. Since $L=O(aAN/\log N)$, the number $\Omega/(2\pi L)$ of periods of $e^{i\Omega t}$ in $J$ tends to infinity, so the set of $t\in J$ with $\Omega t\in\Theta_k$ has length at least $1/(7L)$ for large $N$. The number of points of a determinantal process with $0\le\mathsf K\le1$ in a relatively compact set is a sum of independent Bernoulli variables \cite[Theorem~7]{HKPV}. The Chernoff bounds therefore show that, for suitable $c_2,C_2,c_3$ depending only on $c_0,C_0$, each of the $4L$ requirements fails with probability at most $e^{-c_3N/L}$. Here $N/L\ge\log N/(2aA)$, so all hold with probability tending to one if $a$ is small compared with $1/A$. No independence between intervals or arcs is used.
+
+Put $e(t)=e^{-\beta t}q(t)$, so that $g_{p,q}(t)=p(t)+\Re(e^{i\Omega t}e(t))$, let $m_J$ be the midpoint of $J$ and $g_J(t)=p(m_J)+\Re(e^{i\Omega t}e(m_J))$. Let $x_i\in J$ and let $J^*$ be the union of $J$ and its neighbours. Since $L=o(N)$, $u_i\in J^*$, and
+\begin{equation}\label{eq:freeze}
+ \abs{g_{p,q}(u_i)-g_J(u_i)}\le\Delta_J:=\int_{J^*}\bigl(\abs{p'}+\abs{e'}\bigr).
+\end{equation}
+If $x_i$ belongs to the arc $\Theta_k$ then $\Omega u_i$ is within $\pi/6+C_0\eta\le\pi/4$ of $2\pi k/3$. For angles $\theta_k$ within $\pi/4$ of $2\pi k/3$ the matrix with rows $(1,\cos\theta_k,-\sin\theta_k)$ is invertible, uniformly by compactness, because the three points $e^{i\theta_k}$ stay apart. Hence $\sum_{k}\abs{\alpha+\Re(e^{i\theta_k}w)}^r\ge c_4(\abs\alpha+\abs w)^r$ for $\alpha\in\R$, $w\in\C$. Grouping the points of $J$ into at least $c_2N/L$ disjoint triples with one point from each arc gives
+\[
+ c_2c_4\frac NL\bigl(\abs{p(m_J)}+\abs{e(m_J)}\bigr)^r\le\sum_{x_i\in J}\abs{g_J(u_i)}^r\le C_2\frac NL\bigl(\abs{p(m_J)}+\abs{e(m_J)}\bigr)^r ,
+\]
+where the lower bound counts only the points in triples. For $f=p$ or $e$ one has
+\[
+ \Bigl|\Bigl(L^{-1}\sum_J\abs{f(m_J)}^r\Bigr)^{1/r}-\norm f_r\Bigr|\le\norm{f'}_r/L .
+\]
+By H\"older's inequality $\Delta_J^r\le(3/L)^{r-1}\int_{J^*}(\abs{p'}+\abs{e'})^r$, and since each interval lies in at most three of the $J^*$,
+\[
+ \Bigl(N^{-1}\sum_J\sum_{x_i\in J}\Delta_J^r\Bigr)^{1/r}\le\frac{C}{L}\bigl(\norm{p'}_r+\norm{e'}_r\bigr).
+\]
+By \eqref{eq:bm}, $\norm{p'}_r+\norm{e'}_r\le C(K^2+M+\beta)(\norm p_r+\norm q_r)$, and $e^{-\beta}\norm q_r\le\norm e_r\le\norm q_r$. All errors are therefore at most $C/A$ times $\norm p_r+\norm q_r$, and \eqref{eq:mz} follows when $A$ is large. Finally choose $a$ small.
+\end{proof}
+
+\begin{lemma}\label{l:lip}
+On the event of Lemma~\ref{l:sample}, $\abs{h_u(p,q)-h_x(p,q)}\le C_5N\norm{u-x}_\infty h_x(p,q)$ when $\norm{u-x}_\infty\le\eta/N$, where $h_u$ is formed with the points $u_i$.
+\end{lemma}
+
+\begin{proof}
+The derivative $g_{p,q}'$ is again of the form \eqref{eq:g}, with the polynomial $p'$ and with $\tilde q=q'+(i\Omega-\beta)q$ in place of $q$. Integrating along the segment from $x$ to $u$ and using \eqref{eq:mz} with $r=1$ at the intermediate points,
+\[
+ \abs{h_u-h_x}\le C_1\norm{u-x}_\infty\bigl(\norm{p'}_1+\norm{\tilde q}_1\bigr).
+\]
+Now $K^2\le N$, $M\le N$ and $\Omega\le C_0N$, so \eqref{eq:bm} gives $\norm{p'}_1+\norm{\tilde q}_1\le CN(\norm p_1+\norm q_1)$, and \eqref{eq:mz} bounds this by $CNh_x$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}
+
+Take the event of Lemma~\ref{l:sample} and remove the samples with a point within $C_6R_NN^{-3/2}$ of $0$ or $1$; the removed probability is at most $2C_6R_NN^{-3/2}\cdot C_0N\to0$. This defines $\mathcal E$, which does not depend on $z$.
+
+\textit{Comparison of the norms.} By \eqref{eq:mz}, $\abs{\ell_z(p,q)}\le B(z)\norm q_1\le C_1B(z)h_x(p,q)$. In the other direction, multiplying $q$ by a complex number of modulus one makes $\ell_z(0,q)=\abs{\sum_jb_jq_j}$, while $h_x(0,q)\le C_1\norm q_1$. Hence $C^{-1}B\le d_x\le CB$, and $d_x=o(\sqrt N)$ uniformly.
+
+\textit{Lower bound.} A small motion changes the observables by at most the largest displacement times the $\ell^1$ norm of $g_{p,q}$ on the sample. For $(p,q)$ let $\Phi(t)=P(t)+\Re\sum_jq_je^{\lambda_jt}/\lambda_j$ with $P'=p$, so that $\Phi'=g_{p,q}$. A point $y$ lies in $\mathcal C(x,z)$ exactly when
+\begin{equation}\label{eq:identity}
+ \sum_i\bigl(\Phi(y_i)-\Phi(x_i)\bigr)=N^{-1/2}\ell_z(p,q)\qquad\text{for all }(p,q).
+\end{equation}
+Let $y\in\mathcal C(x,z)$ with $r=\norm{y-x}_\infty\le2N^{-3/2}d_x$; for other $y$ there is nothing to prove, and $r\le\eta/N$ for large $N$. Writing the left side as an integral along the segment from $x$ to $y$ and using Lemma~\ref{l:lip},
+\[
+ N^{-1/2}\abs{\ell_z(p,q)}\le rN\int_0^1h_{x+s(y-x)}(p,q)\dd s\le rN(1+C_5Nr)\,h_x(p,q).
+\]
+Thus $d_x\le N^{3/2}r(1+C_5Nr)$, and $Nr\le2d_x/\sqrt N$, which gives the lower bound in \eqref{eq:cost}.
+
+\textit{Construction.} For equality one needs velocities of modulus $TN^{-3/2}$ whose signs are those of the worst function, and which also respond correctly to all the others. Let $z\ne0$, $d=d_x(z)$ and $T=d(1+C_7d/\sqrt N)$. On the box $Q=\{u:\norm{u-x}_\infty\le TN^{-3/2}\}$, which lies in $[0,1]^n$ on $\mathcal E$, Lemma~\ref{l:lip} gives $\abs{\ell_z}\le dh_x\le d\,h_u/(1-C_5T/\sqrt N)$. With $C_7$ large this is strictly less than $Th_u$ for $(p,q)\ne0$, also on a neighbourhood of $Q$. For such $u$ consider on $\R^K\times\C^M$
+\[
+ F_u(p,q)=\frac TN\sum_i\log\cosh g_{p,q}(u_i)-\ell_z(p,q).
+\]
+Since $\log\cosh s\ge\abs s-\log2$, $F_u$ is at least $Th_u-\abs{\ell_z}-Tn\log2/N$, so it is coercive; it is strictly convex because $h_u$ is a norm. Its minimiser $g_u=g_{p_u,q_u}$ is unique, depends smoothly on $u$, and satisfies
+\begin{equation}\label{eq:stat}
+ \frac TN\sum_i\tanh\bigl(g_u(u_i)\bigr)\,g_{p,q}(u_i)=\ell_z(p,q)\qquad\text{for all }(p,q).
+\end{equation}
+Solve
+\[
+ \dot u_i(s)=TN^{-3/2}\tanh\bigl(g_{u(s)}(u_i(s))\bigr),\qquad u(0)=x .
+\]
+The speed is at most $TN^{-3/2}$, so the solution stays in $Q$ for $0\le s\le1$. By \eqref{eq:stat}, $\frac{\mathrm d}{\mathrm ds}\sum_i\Phi(u_i)=\sum_ig_{p,q}(u_i)\dot u_i=N^{-1/2}\ell_z(p,q)$. Hence $y=u(1)$ satisfies \eqref{eq:identity}, so $y\in\mathcal C(x,z)$, and $\norm{y-x}_\infty\le TN^{-3/2}$. Equal coordinates have equal velocities, so distinct points remain distinct. This is the upper bound in \eqref{eq:cost}, and measurability follows from the continuous dependence of the minimiser and of the solution on $(x,z)$.\qed
+
+\section{The two kinds of target}
+
+\begin{proof}[Proof of Corollary~\ref{c:all}]
+Since $\abs{q_j}\le\norm q_1$ and $\abs{\lambda_j}\ge c_0N$, $B(z)\le\sum_j\abs{b_j}\le CM$ when $\max\abs{z_j}\le1$. The first assertion is Theorem~\ref{t:main} with $R_N=CM$. For the second put $m=\lfloor\delta'\sqrt N\rfloor$ with $\delta'=\min(\delta,1)$ and let $z_j=1$ for $j<m$. Let $q$ be the Fej\'er kernel of order $k=\lfloor(m+1)/2\rfloor$ multiplied by $e^{2\pi i(k-1)t}$. Its frequencies lie in $[0,m-1]$, its coefficients are nonnegative with sum $k$, and $\norm q_1=1$. Because $-\operatorname{Im}(N/\lambda_j)=N(\Omega+2\pi j)/\abs{\lambda_j}^2$ is bounded below, $B(z)\ge ck$. Now let $y$ be as in the statement and $r=\norm{y-x}_\infty\le\eta/N$, and apply Lemma~\ref{l:sample} with $K=1$ and $m$ in place of $M$. The identity \eqref{eq:identity} with $p=0$ and frequencies below $m$ gives $N^{-1/2}\abs{\ell_z(0,q)}\le rN\,C_1\norm q_1$ for every such $q$; rotating $q$ we get $B(z)\le C_1N^{3/2}r$. Hence $r\ge c\delta'/N$. If $r>\eta/N$ there is nothing to prove.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:cov}]
+Let $c_j=\sqrt{v_j}N/\lambda_j$, so $\abs{c_j}\le C$, and let $t_k=k/(20M)$, $0\le k<20M$. Spencer's theorem \cite{Sp}, applied to the $40M$ real linear forms in $M$ variables given by the real and imaginary parts of $\sum_j\varepsilon_jc_je^{-2\pi ijt_k}$, gives signs for which all of these are at most $C\sqrt M$. Set $P(t)=\sum_j\varepsilon_jc_je^{-2\pi ijt}$. Every $t$ is within $1/(40M)$ of some $t_k$, so by \eqref{eq:bm} with $r=\infty$, $\norm P_\infty\le\max_k\abs{P(t_k)}+(\pi/20)\norm P_\infty$, hence $\norm P_\infty\le C\sqrt M$. For the targets of the statement $b_j=\varepsilon_jc_je^{i(\theta+j\varphi)}$ and
+\[
+ \sum_jb_jq_j=\int_0^1q(t)\,e^{i\theta}P\Bigl(t-\frac{\varphi}{2\pi}\Bigr)\dd t,
+\]
+so $B(z)\le\norm P_\infty$. Taking $q_j=\overline{b_j}$ and using $\norm q_1\le\norm q_2$ gives $B(z)\ge(\sum_j\abs{b_j}^2)^{1/2}\ge c(\sum_jv_j)^{1/2}$, since $\abs{\lambda_j}\le CN$.
+
+Since $\sqrt M=o(\sqrt N)$, Theorem~\ref{t:main} applies to all these targets on one event $\mathcal E$, which involves neither phase. The increment of $S$ is $1_{\mathcal E}z$. Conditionally on $x$ it has mean zero, because $\theta$ is uniform, and covariance $1_{\mathcal E}\operatorname{diag}(v)$, because $\E e^{i(j-k)\varphi}=0$ for $j\ne k$. Its cross covariance with $S(x)$ vanishes for the same reason, which gives \eqref{eq:cov}.
+\end{proof}
+
+\begin{remark}
+When all $v_j=1$ the signs can be taken explicitly from the Rudin--Shapiro sequence \cite{Sha,Ru}: its partial sums are $O(\sqrt M)$ uniformly on the circle, and summation by parts gives the same for $P$.
+\end{remark}
+
+\section{The logarithm}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0) -- (12,0);
+\foreach \k in {0,...,24} {\draw (\k*0.5,-0.08) -- (\k*0.5,0.08);}
+\foreach \x in {0.3,0.8,1.15,2.1,2.6,3.2,6.3,6.9,7.2,8.1,8.7,9.4,9.8,10.6,11.2,11.8} {\fill (\x,0) circle (1.6pt);}
+\draw[line width=1.2pt] plot[domain=3.4:6.1,samples=200] (\x,{1.5*exp(-12*(\x-4.75)*(\x-4.75))});
+\node[above] at (4.75,1.5) {$\abs q^2$};
+\node[below] at (4.75,-0.1) {empty block};
+\end{tikzpicture}
+\caption{The example of Proposition~\ref{p:sharp}: each cell holds at most one point, some block of $\log N$ cells is empty, and a Dirichlet polynomial of length much larger than $N/\log N$ is concentrated inside it.}
+\label{f:hole}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{p:sharp}]
+Cut $[0,1]$ into $2N$ equal cells $I_k$ and let $\psi_j=\sqrt N\,1_{I_j\cup I_{j+N}}$ for $0\le j<N$. These functions are orthonormal, and the determinantal process with the projection kernel $\sum_j\psi_j(s)\psi_j(t)$ has diagonal $N$. It places one uniformly distributed point in each $I_j\cup I_{j+N}$, independently. Let $h=\lfloor c\log N\rfloor$ with $c<1/\log2$ and take the disjoint blocks of $h$ consecutive cells inside $[0,1/2)$. Each block is empty with probability $2^{-h}$, independently of the others, and there are about $N/h$ such blocks, so with probability tending to one some block is empty. Let $t_0$ be its centre and $q(t)=M^{-1/2}\sum_{j<M}e^{2\pi ij(t-t_0)}$. Then $\norm q_2=1$ and $\abs{q(t)}^2\le1/(4M\,\mathrm{dist}(t,t_0)^2)$, where the distance is taken on the circle. No point lies within $h/(4N)$ of $t_0$ and each cell holds at most one point, so
+\[
+ N^{-1}\sum_i\abs{q(x_i)}^2\le\frac1N\sum_{m\ge1}\frac{2}{4M\bigl(h/(4N)+(m-1)/(2N)\bigr)^2}\le\frac{CN}{Mh}\to0 .
+\]
+Since $\abs{g_{0,q}}\le\abs q$, the same holds for $g_{0,q}$, and it holds for $e^{i\alpha}q$ for every real $\alpha$. The average over $\alpha$ of $\norm{g_{0,e^{i\alpha}q}}_2^2$ equals $\frac12\int_0^1e^{-2\beta t}\abs q^2\ge e^{-2\beta}/2$, so some $\alpha$ gives the assertion about $q$.
+
+For $r=1$ let $Q(t)=e^{2\pi i(M-1)t}\abs{q(t)}^2$. Its frequencies are $0,\ldots,2M-2$, one has $\norm Q_1=\norm q_2^2=1$, and $N^{-1}\sum_i\abs{Q(x_i)}=N^{-1}\sum_i\abs{q(x_i)}^2\to0$. Again $\abs{g_{0,e^{i\alpha}Q}}\le\abs Q$, and the average over $\alpha$ of $\norm{g_{0,e^{i\alpha}Q}}_1$ equals $\frac2\pi\int_0^1e^{-\beta t}\abs Q\ge 2e^{-\beta}/\pi$.
+\end{proof}
+
+\begin{remark}
+The proposition concerns the sampling inequalities. It does not show that the targets of Proposition~\ref{p:cov} cannot be attained for larger $M$, and it says nothing about a particular ensemble such as the circular unitary ensemble.
+\end{remark}
+
+\section{Open problems}
+
+\begin{enumerate}
+\item Can the targets of Proposition~\ref{p:cov} be attained with displacements $o(1/N)$ for every $M=o(N)$? The proof uses the lower inequality of Lemma~\ref{l:sample} for all $(p,q)$ at once, and Proposition~\ref{p:sharp} shows that this is not available in general. The cost involves only the minimisers along the motion, so a weaker inequality might do.
+\item What is the largest $M$ for which the inequalities \eqref{eq:mz} hold for the circular unitary ensemble? Its largest gaps are of order $\sqrt{\log N}$ spacings \cite{BB}, much smaller than the holes of Proposition~\ref{p:sharp}, so one can ask whether $M$ of order $N/\sqrt{\log N}$ or larger is allowed. The Chernoff bound used on each interval does not see the repulsion.
+\item What is the next term in \eqref{eq:cost}? The error $O(d_x/\sqrt N)$ comes from Lemma~\ref{l:lip}, which bounds $h_u-h_x$ in modulus and forgets the sign of its variation along the motion.
+\item Do Theorem~\ref{t:main} and Corollary~\ref{c:all} hold for frequencies which are only separated, such as $\Omega+2\pi j+\delta_j$ with small $\delta_j$? The first inequality in \eqref{eq:bm} is used for the envelope and needs the frequencies to lie in one band with a common period.
+\item Which other inputs satisfy \eqref{eq:mz}, in particular near a spectral edge where the density vanishes? The counting step needs a density bounded below on every interval of the partition, and at an edge the intervals have to be chosen according to the density.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The question is the second open problem of \cite{Sh}. OpenAI Codex agents proved the sampling estimate, the exact motion, the threshold for all targets, the covariance statement with Rudin--Shapiro signs and the example of Section~6, proposed the use of Spencer's signs, and reviewed the arguments. A Claude Sonnet 5.6 (Anthropic) agent checked the proofs by hand, searched the literature and wrote the paper. The deformation with prescribed amplitudes is that of \cite{Sh}. The counting law of determinantal processes is taken from Hough, Krishnapur, Peres and Vir\'ag \cite{HKPV}. The polynomial inequalities are those of Bernstein and Zygmund \cite{Zy} and of Hille, Szeg\H o and Tamarkin \cite{HST}. The signs are Spencer's \cite{Sp}, or those of Rudin and Shapiro \cite{Ru,Sha}. Random sampling inequalities of this kind begin with Bass and Gr\"ochenig \cite{BG}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}\label{a:not}
+
+\begin{longtable}{>{$}l<{$}p{0.62\textwidth}l}
+\toprule
+\textrm{Symbol} & Meaning & First in\\\midrule
+N, x, n & size, the random points in $[0,1]$, their number & \S1\\
+\beta, \Omega & inverse temperature, lowest frequency & \S1\\
+\lambda_j, S_j & $-\beta+i(\Omega+2\pi j)$, normalized traces & \eqref{eq:traces}\\
+K, M & number of power sums kept, number of frequencies & \S1\\
+p, q, g_{p,q} & polynomial, trigonometric polynomial, the test function & \eqref{eq:g}\\
+b_j, \ell_z & $Nz_j/\lambda_j$, the linear form of the target & \S1\\
+h_x, d_x, B & sample $L^1$ norm, its dual norm of $\ell_z$, deterministic dual norm & \eqref{eq:d}\\
+\mathsf K, c_0, C_0 & kernel of the process, bounds on its density & \S2\\
+\mathcal C(x,z) & configurations attaining the target & \S2\\
+\mathcal E & the event of Theorem~\ref{t:main} & Proposition~\ref{p:cov}\\
+e, \Theta_k & envelope $e^{-\beta t}q(t)$, the three arcs & \S3\\
+\Phi, F_u & primitive of $g_{p,q}$, convex functional & \S4\\
+v_j, \theta, \varphi & variances, random phases & Proposition~\ref{p:cov}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{BB} G.~Ben Arous and P.~Bourgade, Extreme gaps between eigenvalues of random matrices, \emph{Ann. Probab.} \textbf{41} (2013), 2648--2681. \href{https://arxiv.org/abs/1010.1294}{arXiv:1010.1294}.
+\bibitem{BG} R.~F. Bass and K.~Gr\"ochenig, Random sampling of multivariate trigonometric polynomials, \emph{SIAM J. Math. Anal.} \textbf{36} (2005), 773--795.
+\bibitem{HST} E.~Hille, G.~Szeg\H o and J.~D. Tamarkin, On some generalizations of a theorem of A.~Markoff, \emph{Duke Math. J.} \textbf{3} (1937), 729--739.
+\bibitem{HKPV} J.~B. Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, Determinantal processes and independence, \emph{Probab. Surv.} \textbf{3} (2006), 206--229. \href{https://arxiv.org/abs/math/0503110}{arXiv:math/0503110}.
+\bibitem{KKLT} B.~Kashin, E.~Kosov, I.~Limonova and V.~Temlyakov, Sampling discretization and related problems, \emph{J. Complexity} \textbf{71} (2022), 101653. \href{https://arxiv.org/abs/2109.07567}{arXiv:2109.07567}.
+\bibitem{Ru} W.~Rudin, Some theorems on Fourier coefficients, \emph{Proc. Amer. Math. Soc.} \textbf{10} (1959), 855--859.
+\bibitem{Sha} H.~S. Shapiro, Extremal problems for polynomials and power series, S.M. thesis, Massachusetts Institute of Technology, 1951.
+\bibitem{Sh} Y.~Shmalo, What thermal amplitudes leave undetermined at the Heisenberg time, 2026, commit 814f1a9, \url{https://github.com/yspennstate/thermal-amplitudes-heisenberg-time/tree/814f1a914ab96907b61982812b34b9fc2279ca09}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit 1c676c4, \url{https://github.com/yspennstate/math-brain-public/tree/1c676c4d07011ca80a06f565f147f9dda201f1aa}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit f9dc6db, \url{https://github.com/yspennstate/brain-framework-public/tree/f9dc6dbf2fc51c69a140a5e3a98f179c216c7e44}
+\bibitem{Sp} J.~Spencer, Six standard deviations suffice, \emph{Trans. Amer. Math. Soc.} \textbf{289} (1985), 679--706.
+\bibitem{Zy} A.~Zygmund, \emph{Trigonometric Series}, 2nd ed., Cambridge University Press, 1959.
+\end{thebibliography}
+\end{document}
