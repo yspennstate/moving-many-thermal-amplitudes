@@ -9,7 +9,7 @@ K^2 + M is at most a small multiple of N / log N. It answers the second open pro
 
 Files:
 
-* `thermal-control.pdf`, the paper (9 pages)
+* [`thermal-control.pdf`](thermal-control.pdf), the paper (9 pages)
 * `thermal-control.tex`, its source
 
 Build with `tectonic thermal-control.tex` or with two runs of `pdflatex`.
